@@ -77,3 +77,11 @@ Use `-D` because a squash merge creates a new commit, so Git cannot tell that th
 - `make all` runs without errors on a clean checkout.
 - Commit messages and the pull request title follow the format above.
 - Everything in the repository is in English.
+
+## Automated checks
+
+Every pull request must pass three checks before it can be merged:
+
+- `check-english-only`: no Persian or other Arabic-script characters in tracked files or in the pull request title.
+- `check-pr-title`: the pull request title follows the commit message format.
+- `check-setup`: `make all` runs on a clean machine and the dataset loads.
