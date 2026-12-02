@@ -74,6 +74,7 @@ In VS Code, select `.venv/bin/python` as the notebook kernel.
 .
 ├── .github/workflows/   # Automated checks for pull requests
 ├── data/raw/            # Raw dataset (downloaded by `make data`, not tracked)
+├── data/interim/        # Intermediate data created by notebooks (not tracked)
 ├── docs/                # Project documentation
 ├── notebooks/           # Jupyter notebooks, numbered in execution order
 ├── src/                 # Python code (dataset download script)
