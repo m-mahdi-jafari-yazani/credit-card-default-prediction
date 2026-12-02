@@ -60,3 +60,20 @@ These points come from `notebooks/01_data_overview.ipynb`. They are not part of 
 ## Sensitive attributes
 
 SEX, EDUCATION, MARRIAGE and AGE are personal demographic attributes. Their use in a credit risk model should be considered carefully (fairness).
+
+## Cleaned dataset
+
+Produced by `notebooks/02_data_cleaning.ipynb` and saved to `data/interim/cleaned.csv` (not tracked by git).
+
+| Change | Details |
+| --- | --- |
+| Renamed columns | `PAY_0` to `PAY_1`; `default payment next month` to `default` |
+| Index | `ID` is the index, not a feature |
+| Data types | `PAY_AMT1-6` converted from float to integer |
+| EDUCATION | Undocumented codes 0, 5 and 6 merged into 4 (others) |
+| MARRIAGE | Undocumented code 0 kept as its own category ("unknown") |
+| Duplicated rows | Kept (mostly dormant accounts, not data errors) |
+| PAY_1-6 | Undocumented codes -2 and 0 left unchanged |
+| BILL_AMT1-6 | Negative values left unchanged |
+
+No rows are removed. The train/test split is done in the next notebook.
