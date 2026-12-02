@@ -12,7 +12,7 @@ See [docs/dataset.md](docs/dataset.md) for the variable descriptions, value code
 
 ## Setup
 
-Requirements: macOS or Linux (on Windows, use WSL), Python 3.12 and GNU Make.
+Requirements: macOS or Linux, Python 3.12 and GNU Make. On Windows, see [Windows](#windows).
 
 Clone the repository and run, from the project root:
 
@@ -39,6 +39,23 @@ Other targets:
 | `make data`  | Download the dataset only                                |
 
 If Python 3.12 is installed under another name, pass it explicitly, for example `make all PYTHON=/path/to/python3.12`.
+
+### Windows
+
+The setup commands need a Linux environment. On Windows, use WSL (Windows Subsystem for Linux):
+
+1. Open PowerShell as administrator, run `wsl --install`, and restart the computer.
+2. Open the Ubuntu app and install the requirements:
+
+   ```bash
+   sudo apt update
+   sudo apt install -y git make python3.12 python3.12-venv
+   ```
+
+   Check with `python3.12 --version`. If it is not found, install Python 3.12 from another source before continuing.
+
+3. Clone the repository inside the WSL home directory (for example `~/projects`), not under `/mnt/c`, and follow the steps above.
+4. To work in VS Code, install the "WSL" extension and run `code .` from the project folder inside WSL.
 
 ## Usage
 
