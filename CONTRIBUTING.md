@@ -60,8 +60,11 @@ git switch -c feat/data-cleaning
 ```bash
 git switch main
 git pull
-git branch -d feat/data-cleaning
+git fetch --prune
+git branch -D feat/data-cleaning
 ```
+
+Use `-D` because a squash merge creates a new commit, so Git cannot tell that the branch was merged. Run it only after the pull request is merged on GitHub.
 
 ### Notebooks
 
