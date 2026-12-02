@@ -9,6 +9,8 @@ __pycache__/
 # Data (not tracked; reproduced from source)
 data/raw/*
 !data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
 
 # OS files
 .DS_Store
