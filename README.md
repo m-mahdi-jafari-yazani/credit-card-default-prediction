@@ -12,11 +12,13 @@ See [docs/dataset.md](docs/dataset.md) for the variable descriptions, value code
 
 ## Setup
 
-Requirements: Python 3.12 and GNU Make.
+Requirements: macOS or Linux (on Windows, use WSL), Python 3.12 and GNU Make.
 
-From the project root, run:
+Clone the repository and run, from the project root:
 
 ```bash
+git clone git@github.com:m-mahdi-jafari-yazani/credit-card-default-prediction.git
+cd credit-card-default-prediction
 make all
 ```
 
