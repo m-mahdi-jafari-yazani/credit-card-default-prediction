@@ -68,6 +68,8 @@ jupyter notebook
 
 In VS Code, select `.venv/bin/python` as the notebook kernel.
 
+Run the notebooks in numbered order. Each notebook reads the output of the previous one: for example, notebook 02 creates `data/interim/cleaned.csv` and notebook 03 creates the train and test sets in `data/processed/`.
+
 ## Project structure
 
 ```
