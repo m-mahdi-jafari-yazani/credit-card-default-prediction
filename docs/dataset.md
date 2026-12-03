@@ -77,3 +77,7 @@ Produced by `notebooks/02_data_cleaning.ipynb` and saved to `data/interim/cleane
 | BILL_AMT1-6 | Negative values left unchanged |
 
 No rows are removed. The train/test split is done in the next notebook.
+
+## Train/test split
+
+Done in `notebooks/03_data_split.ipynb`: a stratified 80/20 split with seed 42, saved to `data/processed/` (not tracked by git). The test set is not used until the final evaluation.
