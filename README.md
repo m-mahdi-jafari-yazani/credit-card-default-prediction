@@ -26,7 +26,7 @@ This single command:
 
 1. creates the virtual environment `.venv` (if it does not exist),
 2. installs the pinned packages from `requirements.txt` (if they are not installed or `requirements.txt` changed),
-3. downloads the dataset into `data/raw/` and verifies its SHA-256 checksum (if it is not already there).
+3. downloads the dataset into `data/raw/` and verifies its SHA-256 checksum (an existing valid file is not downloaded again).
 
 It is safe to run repeatedly: steps that are already done are skipped.
 
@@ -68,7 +68,9 @@ jupyter notebook
 
 In VS Code, select `.venv/bin/python` as the notebook kernel.
 
-Run the notebooks in numbered order. Each notebook reads the output of the previous one: for example, notebook 02 creates `data/interim/cleaned.csv` and notebook 03 creates the train and test sets in `data/processed/`.
+Run each notebook from the `notebooks/` folder (the default in Jupyter and VS Code), because the notebooks use relative paths such as `../data/raw/`.
+
+Run the notebooks in numbered order, because later notebooks read the output of earlier ones: for example, notebook 02 creates `data/interim/cleaned.csv` and notebook 03 reads it to create the train and test sets in `data/processed/`.
 
 ## Project structure
 

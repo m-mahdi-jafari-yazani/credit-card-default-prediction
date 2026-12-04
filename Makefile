@@ -6,7 +6,6 @@ PYTHON ?= python$(PYTHON_VERSION)
 VENV := .venv
 VENV_PYTHON := $(VENV)/bin/python
 REQUIREMENTS_STAMP := $(VENV)/.requirements-installed
-DATASET := data/raw/default_of_credit_card_clients.xls
 
 .DEFAULT_GOAL := help
 .PHONY: help all setup data
@@ -14,14 +13,15 @@ DATASET := data/raw/default_of_credit_card_clients.xls
 help:
 	@echo "Targets:"
 	@echo "  make setup  - create the virtual environment if missing and install the requirements if needed"
-	@echo "  make data   - download and extract the dataset if missing"
+	@echo "  make data   - download the dataset if missing and verify its checksum"
 	@echo "  make all    - setup and data"
 
 all: setup data
 
 setup: $(REQUIREMENTS_STAMP)
 
-data: $(DATASET)
+data: | $(VENV_PYTHON)
+	$(VENV_PYTHON) src/download_data.py
 
 $(VENV_PYTHON):
 	$(PYTHON) -m venv $(VENV)
@@ -30,6 +30,3 @@ $(REQUIREMENTS_STAMP): requirements.txt | $(VENV_PYTHON)
 	@$(VENV_PYTHON) -c "import sys; sys.exit(0 if sys.version_info[:2] == tuple(map(int, '$(PYTHON_VERSION)'.split('.'))) else 1)" || (echo "Error: $(VENV) does not use Python $(PYTHON_VERSION). Run 'rm -rf $(VENV)' and then 'make setup'." && exit 1)
 	$(VENV_PYTHON) -m pip install -r requirements.txt
 	touch $(REQUIREMENTS_STAMP)
-
-$(DATASET): | $(VENV_PYTHON)
-	$(VENV_PYTHON) src/download_data.py
