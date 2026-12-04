@@ -26,7 +26,7 @@ This single command:
 
 1. creates the virtual environment `.venv` (if it does not exist),
 2. installs the pinned packages from `requirements.txt` (if they are not installed or `requirements.txt` changed),
-3. downloads the dataset into `data/raw/` and verifies its SHA-256 checksum (if it is not already there).
+3. downloads the dataset into `data/raw/` and verifies its SHA-256 checksum (an existing valid file is not downloaded again).
 
 It is safe to run repeatedly: steps that are already done are skipped.
 
