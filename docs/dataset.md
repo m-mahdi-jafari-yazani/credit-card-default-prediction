@@ -31,13 +31,35 @@ All amounts are in NT dollars (New Taiwan dollars). The monthly columns cover Ap
 | X18-X23 | PAY_AMT1 ... PAY_AMT6 | Amount of previous payment per month, from September to April |
 | Y | default payment next month | Target: 1 = default, 0 = no default |
 
+The target is documented only as "default payment (Yes = 1, No = 0)" in the month after the last observed month (October 2005). The page does not give a formal definition of default (for example, a number of days past due).
+
 ### Repayment status codes (PAY_*)
 
-Documented codes: -1 = paid duly, 1 = payment delay of one month, 2 = delay of two months, and so on up to 8, and 9 = delay of nine months or more. The page does not define the code 0.
+Documented codes: -1 = paid duly, 1 = payment delay of one month, 2 = delay of two months, and so on up to 8, and 9 = delay of nine months or more. The page does not define the codes 0 and -2.
+
+#### Undocumented repayment codes (-2 and 0)
+
+The data contains the codes -2 and 0, which together cover most client-months (58% to 72% of the rows in each column). The code 9 never appears.
+
+Their meaning is not documented by the dataset authors. The interpretation below comes from a public discussion of the dataset (Kaggle thread "missing values (-2, 0) not in measurement scale") and is consistent with the amounts in the data, but it is unofficial.
+
+| Code | Interpretation | Evidence in the data |
+| --- | --- | --- |
+| -2 | Balance paid in full and no new transactions in the period | In about half of the cases the previous bill is zero or negative; when there is a previous bill, it is paid in full in 95% of cases |
+| -1 | Balance paid in full, but new transactions are not yet due (documented as "pay duly") | The previous bill is paid in full in about 76% of cases |
+| 0 | At least the minimum payment was made and a revolving balance remains | The median payment is about 5% of the previous bill; it is almost never paid in full |
+
+Notes:
+
+- The interpretations are descriptive. The codes are kept as they are in the cleaned data and are not merged with other codes.
+- The match with the amounts is not perfect (for example, some clients with -1 pay nothing), so the status is not a deterministic function of `BILL_AMT` and `PAY_AMT`.
+- Code 1 is frequent only in `PAY_1` (September) and almost absent in the other months, so `PAY_1` may be encoded differently from the other repayment columns.
 
 ### Months
 
 The page states the months for the first, second and last columns of each group (September, August and April). The months in between are inferred from the column order: PAY_0, BILL_AMT1 and PAY_AMT1 are September, and PAY_6, BILL_AMT6 and PAY_AMT6 are April.
+
+The numbering runs from the most recent month (1) to the oldest (6). A payment in month t normally settles the bill of the previous month (`BILL_AMT` of month t+1 in this numbering); this timing is an inference, not stated on the page.
 
 ## Notes on the file
 
@@ -71,10 +93,17 @@ Produced by `notebooks/02_data_cleaning.ipynb` and saved to `data/interim/cleane
 | Index | `ID` is the index, not a feature |
 | Data types | `PAY_AMT1-6` converted from float to integer |
 | EDUCATION | Undocumented codes 0, 5 and 6 merged into 4 (others) |
-| MARRIAGE | Undocumented code 0 kept as its own category ("unknown") |
+| MARRIAGE | Undocumented code 0 merged into 3 (others) |
 | Duplicated rows | Kept (mostly dormant accounts, not data errors) |
 | PAY_1-6 | Undocumented codes -2 and 0 left unchanged |
 | BILL_AMT1-6 | Negative values left unchanged |
+
+Rationale:
+
+- **EDUCATION:** the codes 0, 5 and 6 are rare (345 rows in total) and "others" is the only documented category for values outside 1 to 3.
+- **MARRIAGE:** the code 0 is rare (54 rows, 0.18% of the data) and has no documented meaning, so it is merged into the documented category "others".
+- **PAY_1-6:** the codes -2 and 0 are the majority of the values and have a plausible meaning (see above), so merging them would remove information.
+- **BILL_AMT1-6:** negative values have no documented meaning; they are kept and handled in later steps.
 
 No rows are removed. The train/test split is done in the next notebook.
 
